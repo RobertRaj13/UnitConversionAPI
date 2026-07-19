@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="UnitConversion.API/UnitConversion.API.csproj" />
+  <Project Path="UnitConversion.Application/UnitConversion.Application.csproj" />
+  <Project Path="UnitConversion.Domain/UnitConversion.Domain.csproj" />
+  <Project Path="UnitConversion.Infrastructure/UnitConversion.Infrastructure.csproj" />
+  <Project Path="UnitConversion.Tests/UnitConversion.Tests.csproj" />
+</Solution>
