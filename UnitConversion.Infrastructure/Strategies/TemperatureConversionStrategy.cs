@@ -9,35 +9,6 @@ public class TemperatureConversionStrategy : IConversionStrategy
     public ConversionCategory Category
         => ConversionCategory.Temperature;
 
-    //public double Convert(
-    //    double value,
-    //    string fromUnit,
-    //    string toUnit)
-    //{
-    //    if (fromUnit == toUnit)
-    //        return value;
-
-    //    if (fromUnit == "Celsius" && toUnit == "Fahrenheit")
-    //        return (value * 9 / 5) + 32;
-
-    //    if (fromUnit == "Fahrenheit" && toUnit == "Celsius")
-    //        return (value - 32) * 5 / 9;
-
-    //    if (fromUnit == "Celsius" && toUnit == "Kelvin")
-    //        return value + 273.15;
-
-    //    if (fromUnit == "Kelvin" && toUnit == "Celsius")
-    //        return value - 273.15;
-
-    //    if (fromUnit == "Kelvin" && toUnit == "Fahrenheit")
-    //        return (value - 273.15) * 9 / 5 + 32;
-
-    //    if (fromUnit == "Fahrenheit" && toUnit == "Kelvin")
-    //        return (value - 32) * 5 / 9 + 273.15;
-
-    //    throw new InvalidUnitException("Unsupported temperature conversion.");
-    //}
-
     public double Convert(
     double value,
     string fromUnit,
