@@ -1,6 +1,6 @@
 # Unit Conversion API
 
-A RESTful ASP.NET Core 10 Web API built using **Clean Architecture** principles to perform unit conversions for **Length**, **Weight**, and **Temperature**. This project demonstrates enterprise-level architecture, design patterns, dependency injection, validation, middleware, logging, and unit testing.
+A RESTful ASP.NET Core 10 Web API built using **Clean Architecture** principles to perform unit conversions for **Length**, **Weight**, and **Temperature**. The project demonstrates enterprise-level architecture, SOLID principles, design patterns, dependency injection, validation, middleware, logging, and unit testing.
 
 ---
 
@@ -9,11 +9,11 @@ A RESTful ASP.NET Core 10 Web API built using **Clean Architecture** principles 
 This project was developed using:
 
 - Visual Studio 2026
-- .NET SDK 10.0.302
-- ASP.NET Core 10
 
-> **Note:** Visual Studio 2026 uses the new `.slnx` solution format by default. The application itself uses standard SDK-style `.csproj` files.
->  If using an older version of Visual Studio (such as Visual Studio 2022), a traditional `.sln` solution can be created by adding the existing projects.
+- .NET SDK 10.0.302
+
+- ASP.NET Core 10
+> **Note:** Visual Studio 2026 uses the newer `.slnx` solution format by default. The application itself is built using standard SDK-style `.csproj` files. If using Visual Studio 2022 or an older version, a traditional solution can be created by adding the existing projects to a new solution.
 
 ---
 
@@ -24,64 +24,187 @@ The Unit Conversion API allows users to convert values between different measure
 Supported conversion categories include:
 
 - Length
+
 - Weight
+
 - Temperature
 
-The application is designed following **Clean Architecture** and **SOLID Principles**, making it scalable, maintainable, and easy to extend.
+The project follows **Clean Architecture** and **SOLID Principles**, making it easy to maintain, extend, and test.
 
 ---
 
 # Features
 
 - Clean Architecture
+
 - SOLID Principles
+
 - Strategy Design Pattern
+
 - Dependency Injection
+
 - Global Exception Handling Middleware
+
 - FluentValidation
+
 - Swagger / OpenAPI Documentation
+
 - Configuration using appsettings.json
+
 - Logging using ILogger
+
 - XML Documentation
+
+- Case-insensitive Unit Conversion
+
 - Input Trimming
-- Case-insensitive Unit Matching
-- Unit Testing using xUnit (20+ Test Cases)
+
+- Unit Testing using xUnit
 
 ---
 
 # Technologies Used
 
 - .NET 10
+
 - ASP.NET Core Web API
+
 - C#
+
 - xUnit
+
 - FluentValidation
+
 - Swagger / OpenAPI
+
 - Microsoft Dependency Injection
+
 - ILogger
+
+---
+
+# Running the Project Locally
+
+## Prerequisites
+
+Install the following:
+
+- .NET 10 SDK
+
+- Visual Studio 2026 (Recommended)
+
+Clone the repository:
+
+```bash
+
+git clone https://github.com/RobertRaj13/UnitConversionAPI.git
+
+```
+
+Navigate to the project folder:
+
+```bash
+
+cd UnitConversionAPI
+
+```
+
+### Option 1 - Visual Studio 2026 (Recommended)
+
+1. Open **UnitConversion.slnx**
+
+2. Restore NuGet packages (if prompted)
+
+3. Set **UnitConversion.API** as the Startup Project
+
+4. Press **F5** or click **Run**
+
+Swagger will open at:
+
+```
+https://localhost:7090/swagger
+
+```
+
+or
+
+```
+http://localhost:5025/swagger
+
+```
+
+depending on the selected launch profile.
+
+---
+
+### Option 2 - Visual Studio 2022 or Older
+
+Visual Studio 2022 does not natively support the newer `.slnx` solution format.
+
+To run the project:
+
+1. Create a new **Blank Solution**.
+
+2. Add the existing projects:
+
+   - UnitConversion.API
+
+   - UnitConversion.Application
+
+   - UnitConversion.Domain
+
+   - UnitConversion.Infrastructure
+
+   - UnitConversion.Tests
+
+3. Set **UnitConversion.API** as the Startup Project.
+
+4. Restore NuGet packages.
+
+5. Build and Run.
+
+The application code is fully compatible because it uses standard SDK-style `.csproj` files. Only the solution container format differs.
 
 ---
 
 # Architecture
 
 ```
+
                 Client
+
                    │
+
                    ▼
+
         UnitConversion.API
+
    (Controllers, Middleware)
+
                    │
+
                    ▼
+
     UnitConversion.Application
+
  (Services, DTOs, Interfaces)
+
                    │
+
                    ▼
+
        UnitConversion.Domain
+
     (Enums, Exceptions)
+
                    ▲
+
                    │
+
  UnitConversion.Infrastructure
+
    (Conversion Strategies)
+
 ```
 
 ---
@@ -89,31 +212,59 @@ The application is designed following **Clean Architecture** and **SOLID Princip
 # Solution Structure
 
 ```
+
 UnitConversionAPI
+
 │
+
 ├── UnitConversion.API
+
 │   ├── Controllers
+
 │   ├── Middleware
+
+│   ├── appsettings.json
+
 │   └── Program.cs
+
 │
+
 ├── UnitConversion.Application
+
 │   ├── DTOs
+
 │   ├── Interfaces
+
 │   ├── Services
+
 │   ├── Validators
+
 │   └── Configuration
+
 │
+
 ├── UnitConversion.Domain
+
 │   ├── Enums
+
 │   └── Exceptions
+
 │
+
 ├── UnitConversion.Infrastructure
+
 │   └── Strategies
+
 │
+
 ├── UnitConversion.Tests
+
 │   └── Unit Tests
+
 │
+
 └── README.md
+
 ```
 
 ---
@@ -125,22 +276,28 @@ UnitConversionAPI
 Each conversion category is implemented as an independent strategy.
 
 - LengthConversionStrategy
+
 - WeightConversionStrategy
+
 - TemperatureConversionStrategy
 
-This makes it easy to add new conversion categories without modifying existing code.
+This follows the **Open/Closed Principle**, allowing new conversion types to be added without modifying existing code.
 
 ---
 
 ## Dependency Injection
 
-All conversion strategies are registered using the built-in Dependency Injection container.
+The application uses the built-in Dependency Injection container to register all conversion strategies and services.
 
-Benefits:
+Benefits include:
 
 - Loose coupling
-- Easy testing
+
 - Better maintainability
+
+- Improved testability
+
+- Easier future extension
 
 ---
 
@@ -149,19 +306,25 @@ Benefits:
 ## Length
 
 - Meter
+
 - Kilometer
+
 - Feet
+
 - Mile
 
 ## Weight
 
 - Kilogram
+
 - Pound
 
 ## Temperature
 
 - Celsius
+
 - Fahrenheit
+
 - Kelvin
 
 ---
@@ -171,13 +334,17 @@ Benefits:
 **Method**
 
 ```
+
 POST
+
 ```
 
 **Endpoint**
 
 ```
+
 /api/conversion
+
 ```
 
 ---
@@ -185,12 +352,19 @@ POST
 # Sample Request
 
 ```json
+
 {
+
   "value": 10,
+
   "fromUnit": "Meter",
+
   "toUnit": "Feet",
+
   "category": 1
+
 }
+
 ```
 
 ---
@@ -198,48 +372,66 @@ POST
 # Sample Response
 
 ```json
+
 {
+
   "convertedValue": 32.8084,
+
   "fromUnit": "Meter",
+
   "toUnit": "Feet",
+
   "category": "Length"
+
 }
+
 ```
 
 ---
 
 # Validation Rules
 
-The API validates every request before processing.
+Every request is validated before processing.
+
+Validation includes:
 
 - Value must be greater than zero.
+
 - FromUnit is required.
+
 - ToUnit is required.
+
 - Category must be valid.
 
-Invalid requests return a proper HTTP 400 response.
+Invalid requests return an HTTP **400 Bad Request** response.
 
 ---
 
 # Error Handling
 
-A custom Global Exception Handling Middleware is implemented to handle application exceptions consistently.
+A custom **Global Exception Handling Middleware** is implemented to provide consistent API error responses.
 
-Example response:
+Example:
 
 ```json
+
 {
+
   "statusCode": 400,
+
   "message": "Unsupported conversion.",
-  "timestamp": "2026-07-19T10:30:00Z"
+
+  "timestamp": "2026-07-20T10:30:00Z"
+
 }
+
 ```
 
 ---
 
 # Logging
 
-Application logging is implemented using **ILogger** to record important application events and assist with debugging.
+Application logging is implemented using **ILogger** to capture application events and assist with debugging.
 
 ---
 
@@ -250,54 +442,85 @@ Unit tests are implemented using **xUnit**.
 Test coverage includes:
 
 - LengthConversionStrategy
+
 - WeightConversionStrategy
+
 - TemperatureConversionStrategy
 
-Covered scenarios include:
+Scenarios tested:
 
 - Valid conversions
+
 - Invalid units
-- Same unit conversion
-- Case-insensitive input
-- Trimmed input
+
+- Same-unit conversions
+
+- Case-insensitive unit names
+
+- Leading and trailing spaces
+
 - Exception handling
-- Multiple test cases using Theory and InlineData
 
 ---
 
-# Example Test Scenarios
+# Design Decisions & Trade-offs
 
-✔ Meter → Feet
+## Why Clean Architecture?
 
-✔ Kilometer → Meter
+The application is divided into API, Application, Domain, and Infrastructure layers to achieve separation of concerns, improve maintainability, and support future scalability.
 
-✔ Kilogram → Pound
+## Why Strategy Pattern?
 
-✔ Celsius → Fahrenheit
+Each conversion type is implemented independently. Adding a new conversion category requires creating a new strategy without changing existing business logic.
 
-✔ Invalid Unit Exception
+## Why Dependency Injection?
 
-✔ Lowercase Input
+Dependency Injection reduces coupling between components, simplifies testing, and makes the application easier to extend.
 
-✔ Trimmed Input
+## Why Manual Mapping Instead of AutoMapper?
+
+AutoMapper was evaluated during development. However, due to compatibility changes with newer package versions in .NET 10, manual mapping was chosen. Since the DTOs are simple, manual mapping keeps the implementation straightforward, explicit, and easy to maintain.
+
+## Trade-offs
+
+- Conversion factors are stored in memory for simplicity.
+
+- No database is used because data persistence is not required.
+
+- Authentication and authorization are intentionally excluded to keep the project focused on API architecture.
+
+- Built-in `ILogger` is used instead of advanced logging frameworks such as Serilog.
 
 ---
 
 # Future Improvements
 
 - JWT Authentication
+
 - Role-Based Authorization
+
 - Entity Framework Core
+
 - SQL Server Integration
+
 - Repository Pattern
+
 - Generic Repository
+
 - Unit of Work
+
 - Docker Support
+
 - Azure Deployment
+
 - Redis Caching
+
 - Serilog Logging
+
 - CI/CD using GitHub Actions
+
 - API Versioning
+
 - Health Checks
 
 ---
@@ -311,11 +534,20 @@ Software Developer
 ### Skills
 
 - ASP.NET Core
+
 - C#
+
 - Azure
+
 - REST APIs
+
 - Clean Architecture
+
 - SOLID Principles
+
 - SQL Server
 
 GitHub: https://github.com/RobertRaj13
+ASP.NET Core, an open-source web development framework | .NET
+Build web apps and services that run on Windows, Linux, and macOS using C#, HTML, CSS, and JavaScript. Get started for free on Windows, Linux, or macOS.
+ 
